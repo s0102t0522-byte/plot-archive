@@ -38,9 +38,9 @@ h1 em{font-style:normal;color:var(--pink)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:white;border:1px solid var(--line);transition:transform .2s,box-shadow .2s;cursor:pointer;min-width:0}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #20262912}
-.cover{height:180px;background:linear-gradient(135deg,#f4c4ce,#dce4e9);display:flex;align-items:center;justify-content:center;color:#fff;font-size:38px;font-weight:900;letter-spacing:.1em;position:relative;overflow:hidden}
+.cover{aspect-ratio:3/4;width:100%;height:auto;background:linear-gradient(135deg,#f4c4ce,#dce4e9);display:flex;align-items:center;justify-content:center;color:#fff;font-size:38px;font-weight:900;letter-spacing:.1em;position:relative;overflow:hidden}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cover.dark{background:linear-gradient(135deg,#202629,#536a78)}.cover.blue{background:linear-gradient(135deg,#dce4e9,#899ba6)}.cover.rose{background:linear-gradient(135deg,#ef8194,#d94c62)}
-.cover small{position:absolute;bottom:12px;left:14px;font-size:9px;letter-spacing:.2em;color:#fff}
+.cover small{position:absolute;bottom:12px;left:14px;font-size:9px;letter-spacing:.2em;color:#fff;text-shadow:0 1px 5px #0009;background:#20262966;padding:5px 7px}
 .card-body{padding:18px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .tag{font-size:9px;color:#a94458;background:#fbe8ec;padding:5px 8px;letter-spacing:.06em}
 .card h3{font-size:16px;margin:0 0 8px}.card p{font-size:11px;line-height:1.8;color:var(--muted);margin:0;min-height:40px}
@@ -55,8 +55,8 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify
 .close{position:absolute;right:18px;top:14px;border:0;background:none;font-size:24px;cursor:pointer}
 .dialog h2{font-size:27px;margin:10px 0}.dialog p{font-size:13px;line-height:2;color:var(--muted);white-space:pre-wrap}
 .dialog .meta{font-size:10px;color:var(--rose);letter-spacing:.12em}
-@media(max-width:760px){.wrap{width:min(100% - 30px,560px)}header{height:64px}nav{gap:14px;font-size:9px}.hero{grid-template-columns:1fr;gap:28px;padding:55px 0}.portrait{height:330px;max-width:430px;width:100%;margin:auto}.stats{margin-bottom:65px}.stat{padding:0 12px}.stat strong{font-size:21px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.cover{height:135px}.card-body{padding:13px}.card h3{font-size:14px}.about{grid-template-columns:1fr;padding:28px;margin:75px 0 55px;gap:12px}.about-mark{text-align:left;font-size:58px}.section-head{align-items:start;gap:10px;flex-direction:column}}
-@media(max-width:420px){nav{gap:9px}nav a{font-size:8px}.grid{grid-template-columns:1fr}.cover{height:175px}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.wrap{width:min(100% - 30px,560px)}header{height:64px}nav{gap:14px;font-size:9px}.hero{grid-template-columns:1fr;gap:28px;padding:55px 0}.portrait{height:330px;max-width:430px;width:100%;margin:auto}.stats{margin-bottom:65px}.stat{padding:0 12px}.stat strong{font-size:21px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card-body{padding:13px}.card h3{font-size:14px}.about{grid-template-columns:1fr;padding:28px;margin:75px 0 55px;gap:12px}.about-mark{text-align:left;font-size:58px}.section-head{align-items:start;gap:10px;flex-direction:column}}
+@media(max-width:420px){nav{gap:9px}nav a{font-size:8px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -78,7 +78,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify
   </div>
 </section>
 <section class="stats">
-  <div class="stat"><strong id="totalCount">03</strong><small>SELECTED WORKS</small></div>
+  <div class="stat"><strong id="totalCount">01</strong><small>SELECTED WORKS</small></div>
   <div class="stat"><strong>ORIGINAL</strong><small>STORIES & WORLDS</small></div>
   <div class="stat"><strong>2026</strong><small>ARCHIVE EST.</small></div>
 </section>
@@ -102,17 +102,17 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify
 </div>
 <script>
 const works = [
- {id:"001",title:"メロお姉さんと夜の街歩き",genres:["#NL","#GL","#現代"],desc:"夜の街で出会ったメロお姉さんと遊びに出かけよう。",tone:"rose",status:"公開中",npc:1,url:"https://zeta-ai.io/ja/plots/7349e761-57d8-4363-9109-a170de973ff0/profile?share_id=gn0vza7hl"}
+ {id:"001",title:"メロお姉さんと夜の街歩き",genres:["#NL","#GL","#現代"],desc:"夜の街で出会ったメロお姉さんと遊びに出かけよう。",tone:"rose",status:"公開中",npc:1,image:"assets/melo-night-walk.jpg",url:"https://zeta-ai.io/ja/plots/7349e761-57d8-4363-9109-a170de973ff0/profile?share_id=gn0vza7hl"}
 ];
 const grid=document.getElementById("workGrid"),search=document.getElementById("search"),genre=document.getElementById("genre");
 function render(){
  const q=search.value.trim().toLowerCase(),g=genre.value;
  const filtered=works.filter(w=>(!q||(w.title+" "+w.genres.join(" ")+" "+w.desc).toLowerCase().includes(q))&&(!g||w.genres.includes(g)));
  document.getElementById("totalCount").textContent=String(works.length).padStart(2,"0");
- grid.innerHTML=filtered.length?filtered.map(w=>`<article class="card" tabindex="0" role="button" data-id="${w.id}"><div class="cover ${w.tone}">${w.id}<small>PROJECT / ${w.id}</small></div><div class="card-body"><div class="tags">${w.genres.map(t=>`<span class="tag">${t}</span>`).join("")}</div><h3>${w.title}</h3><p>${w.desc}</p><div class="card-foot"><span>${w.status} ・ NPC ${w.npc ?? "—"}</span><span>DETAILS ↗</span></div></div></article>`).join(""):'<div class="empty">該当する作品がありません。</div>';
+ grid.innerHTML=filtered.length?filtered.map(w=>`<article class="card" tabindex="0" role="button" data-id="${w.id}"><div class="cover ${w.tone}">${w.image ? `<img src="${w.image}" alt="${w.title}のサムネイル">` : w.id}<small>PROJECT / ${w.id}</small></div><div class="card-body"><div class="tags">${w.genres.map(t=>`<span class="tag">${t}</span>`).join("")}</div><h3>${w.title}</h3><p>${w.desc}</p><div class="card-foot"><span>${w.status} ・ NPC ${w.npc ?? "—"}</span><span>DETAILS ↗</span></div></div></article>`).join(""):'<div class="empty">該当する作品がありません。</div>';
  grid.querySelectorAll(".card").forEach(card=>{const open=()=>show(works.find(w=>w.id===card.dataset.id));card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
 }
-function show(w){if(!w)return;document.getElementById("modalMeta").textContent="PROJECT / "+w.id+"　・　"+w.genres.join(" / ");document.getElementById("modalTitle").textContent=w.title;document.getElementById("modalDesc").textContent=w.desc+"\n\nNPC："+(w.npc ?? "未登録")+"人";const a=document.getElementById("modalLink");if(w.url){a.href=w.url;a.style.display="inline-flex"}else{a.style.display="none"}document.getElementById("modal").classList.add("open")}
+function show(w){if(!w)return;document.getElementById("modalMeta").textContent="PROJECT / "+w.id+"　・　"+w.genres.join(" / ");document.getElementById("modalTitle").textContent=w.title;document.getElementById("modalDesc").textContent=w.desc+"\\n\\nNPC："+(w.npc ?? "未登録")+"人";const a=document.getElementById("modalLink");if(w.url){a.href=w.url;a.style.display="inline-flex"}else{a.style.display="none"}document.getElementById("modal").classList.add("open")}
 function close(){document.getElementById("modal").classList.remove("open")}
 search.addEventListener("input",render);genre.addEventListener("change",render);document.getElementById("closeModal").addEventListener("click",close);document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});render();
 </script>
