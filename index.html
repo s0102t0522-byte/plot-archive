@@ -86,7 +86,7 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify
   <div class="section-head"><div><div class="eyebrow">01 / COLLECTION</div><h2>Selected Works.</h2></div><p>物語の一覧と、その断片。</p></div>
   <div class="controls">
     <input id="search" type="search" placeholder="タイトル・タグで検索">
-    <select id="genre"><option value="">すべてのジャンル</option><option>ダークファンタジー</option><option>現代</option><option>神話</option><option>耽美</option><option>群像劇</option></select>
+    <select id="genre"><option value="">すべてのジャンル</option><option>#NL</option><option>#GL</option><option>#現代</option><option>ダークファンタジー</option><option>神話</option><option>耽美</option><option>群像劇</option></select>
   </div>
   <div class="grid" id="workGrid"></div>
 </section>
@@ -102,19 +102,17 @@ footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify
 </div>
 <script>
 const works = [
- {id:"001",title:"同じトコまで墜ちてこい",genres:["耽美","ダークファンタジー"],desc:"人形師の最高傑作と、彼に突っかかる先輩人形。人形たちが生きる、退廃的な物語。",tone:"dark",status:"制作アーカイブ",url:""},
- {id:"002",title:"GL専用メイドカフェ",genres:["現代"],desc:"個性豊かなメイドたちと、彼女たちを取り巻くお客様。華やかで少しクセのある日常。",tone:"rose",status:"制作アーカイブ",url:""},
- {id:"003",title:"北欧神話モチーフの組織",genres:["神話","群像劇"],desc:"神話をモチーフにした組織と、互いに異なる事情を抱えるメンバーたち。",tone:"blue",status:"制作アーカイブ",url:""}
+ {id:"001",title:"メロお姉さんと夜の街歩き",genres:["#NL","#GL","#現代"],desc:"夜の街で出会ったメロお姉さんと遊びに出かけよう。",tone:"rose",status:"公開中",npc:1,url:"https://zeta-ai.io/ja/plots/7349e761-57d8-4363-9109-a170de973ff0/profile?share_id=gn0vza7hl"}
 ];
 const grid=document.getElementById("workGrid"),search=document.getElementById("search"),genre=document.getElementById("genre");
 function render(){
  const q=search.value.trim().toLowerCase(),g=genre.value;
  const filtered=works.filter(w=>(!q||(w.title+" "+w.genres.join(" ")+" "+w.desc).toLowerCase().includes(q))&&(!g||w.genres.includes(g)));
  document.getElementById("totalCount").textContent=String(works.length).padStart(2,"0");
- grid.innerHTML=filtered.length?filtered.map(w=>`<article class="card" tabindex="0" role="button" data-id="${w.id}"><div class="cover ${w.tone}">${w.id}<small>PROJECT / ${w.id}</small></div><div class="card-body"><div class="tags">${w.genres.map(t=>`<span class="tag">${t}</span>`).join("")}</div><h3>${w.title}</h3><p>${w.desc}</p><div class="card-foot"><span>${w.status}</span><span>DETAILS ↗</span></div></div></article>`).join(""):'<div class="empty">該当する作品がありません。</div>';
+ grid.innerHTML=filtered.length?filtered.map(w=>`<article class="card" tabindex="0" role="button" data-id="${w.id}"><div class="cover ${w.tone}">${w.id}<small>PROJECT / ${w.id}</small></div><div class="card-body"><div class="tags">${w.genres.map(t=>`<span class="tag">${t}</span>`).join("")}</div><h3>${w.title}</h3><p>${w.desc}</p><div class="card-foot"><span>${w.status} ・ NPC ${w.npc ?? "—"}</span><span>DETAILS ↗</span></div></div></article>`).join(""):'<div class="empty">該当する作品がありません。</div>';
  grid.querySelectorAll(".card").forEach(card=>{const open=()=>show(works.find(w=>w.id===card.dataset.id));card.addEventListener("click",open);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}})});
 }
-function show(w){if(!w)return;document.getElementById("modalMeta").textContent="PROJECT / "+w.id+"　・　"+w.genres.join(" / ");document.getElementById("modalTitle").textContent=w.title;document.getElementById("modalDesc").textContent=w.desc;const a=document.getElementById("modalLink");if(w.url){a.href=w.url;a.style.display="inline-flex"}else{a.style.display="none"}document.getElementById("modal").classList.add("open")}
+function show(w){if(!w)return;document.getElementById("modalMeta").textContent="PROJECT / "+w.id+"　・　"+w.genres.join(" / ");document.getElementById("modalTitle").textContent=w.title;document.getElementById("modalDesc").textContent=w.desc+"\n\nNPC："+(w.npc ?? "未登録")+"人";const a=document.getElementById("modalLink");if(w.url){a.href=w.url;a.style.display="inline-flex"}else{a.style.display="none"}document.getElementById("modal").classList.add("open")}
 function close(){document.getElementById("modal").classList.remove("open")}
 search.addEventListener("input",render);genre.addEventListener("change",render);document.getElementById("closeModal").addEventListener("click",close);document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});render();
 </script>
